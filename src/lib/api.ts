@@ -74,7 +74,7 @@ export function errorMessage(error: unknown): string {
 
 // ---------- 공통 요청 ----------
 
-async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+export async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers)
   headers.set('X-Rater-Key', getRaterKey())
 

@@ -2,18 +2,12 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { CloseIcon } from '../components/Icons'
+import Pager from '../components/Pager'
 import { errorMessage, fetchImages } from '../lib/api'
 import type { ImageItem, Page } from '../lib/api'
 import { scoreLabel } from '../lib/format'
 import { closeNotice, isNoticeClosed } from '../lib/storage'
 import { useTheme } from '../lib/theme'
-
-/** 페이지 번호 버튼은 현재 페이지 주변으로 최대 5개만 보여 준다. */
-function pageNumbers(current: number, total: number): number[] {
-  const size = Math.min(5, total)
-  const start = Math.max(0, Math.min(current - 2, total - size))
-  return Array.from({ length: size }, (_, i) => start + i)
-}
 
 export default function Home() {
   const { text } = useTheme()
@@ -97,27 +91,7 @@ export default function Home() {
         </div>
       )}
 
-      {totalPages > 1 && (
-        <div className="pager">
-          <button type="button" className="pager-btn" disabled={page === 0} onClick={() => goPage(page - 1)}>
-            이전
-          </button>
-          {pageNumbers(page, totalPages).map((n) => (
-            <button
-              key={n}
-              type="button"
-              className={n === page ? 'pager-num active' : 'pager-num'}
-              aria-current={n === page ? 'page' : undefined}
-              onClick={() => goPage(n)}
-            >
-              {n + 1}
-            </button>
-          ))}
-          <button type="button" className="pager-btn" disabled={page >= totalPages - 1} onClick={() => goPage(page + 1)}>
-            다음
-          </button>
-        </div>
-      )}
+      <Pager page={page} totalPages={totalPages} onChange={goPage} />
 
       <Link to="/inquiry" className="footer-link">
         문의하기

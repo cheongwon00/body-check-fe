@@ -797,3 +797,186 @@ textarea.input {
   font-size: 13px;
   color: var(--muted);
 }
+
+/* ===== 운영자 페이지 ===== */
+.admin {
+  /* 사용자 화면보다 넓게 쓴다 (컴퓨터에서 여러 장을 한눈에 보려고) */
+  max-width: 960px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+.admin-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background: var(--bar);
+  border-bottom: 1px solid var(--div);
+}
+
+.admin-title {
+  margin-right: auto;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.admin-nav {
+  height: 36px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 18px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.admin-nav.active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.admin-body {
+  flex: 1;
+  padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+}
+
+.admin-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filter {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.filter button {
+  height: 38px;
+  padding: 0 16px;
+  background: transparent;
+  color: var(--fg);
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.filter button.active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.admin-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 8px 10px;
+}
+
+.admin-photo {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--ph);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.admin-meta {
+  padding: 0 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.admin-meta strong {
+  font-size: 15px;
+  color: var(--fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.admin-actions .btn {
+  height: 42px;
+  padding: 0 6px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.btn-danger {
+  background: #e10600;
+  color: #ffffff;
+}
+
+.inquiry {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+}
+
+.inquiry-content {
+  margin: 0;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.6;
+  /* 문의에 적은 줄바꿈을 그대로 보여 주고, 긴 글자는 줄을 넘긴다 */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.inquiry-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.inquiry-foot .btn {
+  height: 40px;
+  border-radius: 12px;
+  font-size: 14px;
+  flex: none;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 380px;
+  margin: 12vh auto 0;
+}

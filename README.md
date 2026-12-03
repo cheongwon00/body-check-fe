@@ -1,6 +1,6 @@
 # 몸평 프런트엔드 (body-check-fe)
 
-React + TypeScript + Vite 로 만든 PWA. 백엔드는 `body-check`(Spring Boot) 프로젝트다.
+React + TypeScript + Vite 로 만든 PWA. 백엔드는 `body-check-be`(Spring Boot) 프로젝트다.
 
 ## 실행
 
@@ -28,6 +28,7 @@ npm run lint         # 코드 검사
 | --- | --- |
 | `src/App.tsx` | 주소와 화면 연결 |
 | `src/pages/` | 화면 하나당 파일 하나 (홈, 개별 평가, 랜덤 평가, 올리기, 랭킹, 프로필, 랭킹 카드, 문의) |
+| `src/admin/` | 운영자 화면과 운영자 API 호출, 로그인 토큰 보관 |
 | `src/components/` | 여러 화면이 함께 쓰는 부품 (틀, 점수 버튼, 사진 자르기, 아이콘) |
 | `src/lib/api.ts` | 백엔드 API 호출. 모든 요청에 `X-Rater-Key` 를 붙인다 |
 | `src/lib/drawCard.ts` | 랭킹 카드(1080x1920) 그리기 |
@@ -46,3 +47,6 @@ npm run lint         # 코드 검사
 | `/rank/:nickname` | 프로필 (점수, 순위, 사진 삭제) |
 | `/rank/:nickname/card` | 랭킹 카드 만들기 |
 | `/inquiry` | 문의하기 |
+| `/admin/login` | 운영자 로그인 (메뉴에 없음. 주소를 직접 입력) |
+| `/admin/images` | 운영자: 사진 목록, 승인·승인 취소·삭제 |
+| `/admin/inquiries` | 운영자: 문의 목록, 처리 상태 변경 |
