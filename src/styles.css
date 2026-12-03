@@ -1,0 +1,799 @@
+/* ===== 테마 색과 글꼴 =====
+   프로토타입의 값 그대로다. 화면의 모든 색은 이 변수만 쓴다. */
+:root,
+:root[data-theme='macho'] {
+  --bg: #0b0b0b;
+  --bar: #0b0b0b;
+  --fg: #f5f5f5;
+  --card: #1c1c1c;
+  --card-bg: #0b0b0b;
+  --sheet: #1c1c1c;
+  --ph: #262626;
+  --input-bg: #0b0b0b;
+  --line: #4a4a4a;
+  --div: #303030;
+  --muted: #b3b3b3;
+  --soft: #2e2e2e;
+  --soft-fg: #f5f5f5;
+  --accent: #ffd400;
+  --on-accent: #0b0b0b;
+  --accent-text: #ffd400;
+  --r: 20px;
+  --head: 'Black Han Sans', 'Noto Sans KR', sans-serif;
+  --deco: 'Anton', 'Black Han Sans', sans-serif;
+  --pattern: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.045) 0 2px, transparent 2px 14px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.045) 0 2px, transparent 2px 14px);
+  --title-shadow: 2px 2px 0 #e10600;
+  --h-tf: skewX(-8deg);
+  --h-shadow: 2px 2px 0 #e10600;
+  --shadow: 0 0 0 1px #303030;
+  --band-h: 14px;
+  --band: repeating-linear-gradient(-45deg, #ffd400 0 12px, #0b0b0b 12px 24px);
+  --hero-bg: none;
+  --body-bg: none;
+  --slogan-bg: #b80000;
+  --slogan-fg: #ffffff;
+  --slogan-size: 26px;
+  --ls: 2px;
+  --card-border: 3px solid #ffd400;
+  --card-shadow: 6px 6px 0 #e10600;
+}
+
+:root[data-theme='princess'] {
+  --bg: #ffe3ef;
+  --bar: #ffffff;
+  --fg: #5c1a3a;
+  --card: #ffffff;
+  --card-bg: #fff7fb;
+  --sheet: #ffffff;
+  --ph: #ffd0e4;
+  --input-bg: #fff7fb;
+  --line: #f5b5cf;
+  --div: #fce3ec;
+  --muted: #8a4a68;
+  --soft: #ffe3ef;
+  --soft-fg: #c2255c;
+  --accent: #c2255c;
+  --on-accent: #ffffff;
+  --accent-text: #c2255c;
+  --r: 22px;
+  --head: 'Jua', 'Noto Sans KR', sans-serif;
+  --deco: 'Gaegu', 'Jua', sans-serif;
+  --pattern: none;
+  --title-shadow: 0 0 10px #ff8fbf;
+  --h-tf: none;
+  --h-shadow: 0 2px 0 #ffffff;
+  --shadow: 0 6px 18px rgba(194, 37, 92, 0.14);
+  --band-h: 0px;
+  --band: none;
+  /* 프로토타입의 배경 그림 대신 쓰는 그라데이션. 그림 파일을 넣으려면 url(...) 로 바꾼다. */
+  --hero-bg: linear-gradient(120deg, #ffc2dc 0%, #e6d4ff 55%, #c9ecff 100%);
+  --body-bg: radial-gradient(120% 60% at 50% 110%, #ffffff 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(180deg, #ffe3ef 0%, #ffd6ea 60%, #f3ddff 100%);
+  --slogan-bg: rgba(255, 255, 255, 0.9);
+  --slogan-fg: #c2255c;
+  --slogan-size: 20px;
+  --ls: 0px;
+  --card-border: 2px solid #f78fb8;
+  --card-shadow: 0 0 0 4px #ffffff, 0 0 0 6px #f5b700, 0 10px 20px rgba(194, 37, 92, 0.25);
+}
+
+/* ===== 기본 ===== */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  font-family: 'Noto Sans KR', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  /* 모바일에서 당겨서 새로고침, 길게 눌러 글자 선택되는 동작을 줄여 앱처럼 느껴지게 한다 */
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  color: inherit;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+input,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+/* ===== 앱 틀: 위 막대 + 본문 + 아래 탭 ===== */
+.app {
+  /* 큰 화면에서는 가운데에 폰 너비로 보여 준다 */
+  max-width: 480px;
+  height: 100dvh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  background-image: var(--pattern);
+  color: var(--fg);
+}
+
+.topbar {
+  flex: none;
+  height: calc(56px + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) 16px 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bar);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.brand-name {
+  display: inline-block;
+  font-family: var(--head);
+  font-size: 24px;
+  line-height: 1;
+  color: var(--accent-text);
+  text-shadow: var(--title-shadow);
+  transform: var(--h-tf);
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 16px 20px;
+  background-image: var(--body-bg);
+  background-size: cover;
+  background-position: center bottom;
+}
+
+/* 사진이 화면을 꽉 채우는 평가 화면은 여백을 없앤다 */
+.body.full {
+  padding: 0;
+  overflow: hidden;
+}
+
+.tabbar {
+  flex: none;
+  height: calc(64px + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--bar);
+  border-top: 1px solid var(--div);
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.tab.active {
+  color: var(--accent-text);
+}
+
+/* ===== 공통 부품 ===== */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+}
+
+.pad {
+  padding: 16px 18px 18px;
+}
+
+.page-title {
+  display: inline-block;
+  align-self: flex-start;
+  margin: 0;
+  padding: 0 4px;
+  font-family: var(--head);
+  font-size: 24px;
+  font-weight: 400;
+  text-shadow: var(--h-shadow);
+  transform: var(--h-tf);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 12px;
+}
+
+.btn {
+  height: 54px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 16px;
+}
+
+.btn-soft {
+  background: var(--soft);
+  color: var(--soft-fg);
+}
+
+.btn-strong {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.pill {
+  height: 36px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  background: var(--soft);
+  color: var(--soft-fg);
+  border-radius: 18px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back {
+  align-self: flex-start;
+  height: 40px;
+  padding: 0 14px 0 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--card);
+  color: var(--fg);
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+}
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.row-half {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.input {
+  height: 48px;
+  padding: 0 14px;
+  background: var(--input-bg);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  /* 16px 미만이면 아이폰이 입력할 때 화면을 확대한다 */
+  font-size: 16px;
+}
+
+textarea.input {
+  height: 180px;
+  padding: 12px 14px;
+  resize: none;
+  line-height: 1.5;
+}
+
+.error {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.status {
+  padding: 28px 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--ph);
+}
+
+/* ===== 홈 ===== */
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 10px 12px 16px;
+}
+
+.notice-badge {
+  padding: 4px 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--muted);
+}
+
+.hero {
+  height: 88px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  background-color: var(--card);
+  background-image: var(--hero-bg);
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-band {
+  height: var(--band-h);
+  background: var(--band);
+}
+
+.slogan {
+  align-self: flex-start;
+  margin: 10px 14px;
+  padding: 5px 12px;
+  background: var(--slogan-bg);
+  color: var(--slogan-fg);
+  border-radius: 10px;
+  font-family: var(--deco);
+  font-size: var(--slogan-size);
+  letter-spacing: var(--ls);
+  transform: var(--h-tf);
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 4px 4px 0;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.feed {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.feed-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 8px 12px;
+  text-align: left;
+  text-decoration: none;
+  color: var(--fg);
+}
+
+.feed-photo {
+  height: 150px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--ph);
+}
+
+.feed-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 6px;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 0 8px;
+}
+
+.pager-btn {
+  height: 44px;
+  padding: 0 14px;
+  background: var(--card);
+  color: var(--fg);
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+}
+
+.pager-num {
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  color: var(--fg);
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.pager-num.active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* ===== 평가 화면 (사진이 꽉 차고 아래에 점수 판) ===== */
+.rate-screen {
+  position: relative;
+  height: 100%;
+  background: var(--ph);
+}
+
+.rate-empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 24px 180px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.chip {
+  position: absolute;
+  top: 12px;
+  padding: 8px 12px;
+  background: var(--sheet);
+  color: var(--fg);
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.chip.right {
+  right: 12px;
+}
+
+.chip-back {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--sheet);
+  box-shadow: none;
+}
+
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 16px 18px;
+  background: var(--sheet);
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.scores {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.score-btn {
+  height: 58px;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 14px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.score-ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ===== 올리기 ===== */
+.step-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.step-title {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.pick {
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--input-bg);
+  color: var(--fg);
+  border: 1.5px dashed var(--line);
+  border-radius: 16px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.cropper {
+  position: relative;
+  width: 100%;
+  /* 세로로 긴 3:4 틀. 이 틀 안에 보이는 부분만 올라간다 */
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--ph);
+  border: 2px dashed var(--accent-text);
+  border-radius: 16px;
+  /* 사진을 끌 때 화면이 같이 스크롤되지 않게 한다 */
+  touch-action: none;
+  cursor: grab;
+}
+
+.cropper img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  transform-origin: 0 0;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.cropper-reset {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--sheet);
+  color: var(--fg);
+}
+
+.zoom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.zoom input {
+  flex: 1;
+  accent-color: var(--accent);
+}
+
+/* ===== 랭킹 ===== */
+.search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px;
+  gap: 8px;
+}
+
+.search .input {
+  height: 50px;
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.rank-list {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 18px;
+}
+
+.rank-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  text-decoration: none;
+  color: var(--fg);
+  border-bottom: 1px solid var(--div);
+}
+
+.rank-row:last-child {
+  border-bottom: 0;
+}
+
+.rank-no {
+  width: 22px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.rank-no.top {
+  color: var(--accent-text);
+}
+
+.rank-thumb {
+  width: 46px;
+  height: 46px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--ph);
+}
+
+.rank-name {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.rank-score {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* ===== 프로필 ===== */
+.profile-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 16px;
+}
+
+.profile-photo {
+  width: 76px;
+  height: 96px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--ph);
+}
+
+.big-score {
+  font-family: var(--head);
+  font-size: 42px;
+  line-height: 1;
+  color: var(--accent-text);
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  border-top: 1px solid var(--div);
+  font-size: 15px;
+}
+
+.stat-row strong {
+  font-size: 18px;
+}
+
+/* ===== 랭킹 카드 ===== */
+.card-preview {
+  /* 실제 그림은 1080x1920 이고, 화면에는 줄여서 보여 준다 */
+  width: 236px;
+  aspect-ratio: 9 / 16;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  background: var(--ph);
+}
+
+.seg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  padding: 4px;
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.seg button {
+  height: 44px;
+  background: transparent;
+  color: var(--fg);
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.seg button.active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.toast {
+  padding: 8px 14px;
+  background: var(--card);
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.footer-link {
+  align-self: center;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
