@@ -6,7 +6,7 @@ import { BackIcon } from '../components/Icons'
 import { errorMessage, fetchRankingCard } from '../lib/api'
 import type { RankingCard } from '../lib/api'
 import { canvasToPng, drawCard } from '../lib/drawCard'
-import { useTheme } from '../lib/theme'
+import { SERVICE_NAME, useTheme } from '../lib/theme'
 
 export default function Card() {
   const { nickname = '' } = useParams()
@@ -60,7 +60,7 @@ export default function Card() {
     }
   }, [card, usePhoto, theme])
 
-  const fileName = `momp-card-${nickname}.png`
+  const fileName = `${SERVICE_NAME}-${nickname}.png`
 
   const download = (blob: Blob) => {
     const url = URL.createObjectURL(blob)
@@ -89,7 +89,7 @@ export default function Card() {
       const file = new File([blob], fileName, { type: 'image/png' })
       // 공유 창(인스타그램 등을 고르는 창)은 주로 모바일 브라우저에서만 된다.
       if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], title: '몸평 랭킹 카드' })
+        await navigator.share({ files: [file], title: `${SERVICE_NAME} 랭킹 카드` })
         setMessage('')
       } else {
         download(blob)

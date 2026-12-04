@@ -5,6 +5,7 @@ import { BackIcon } from '../components/Icons'
 import ScoreButtons from '../components/ScoreButtons'
 import { ApiError, errorMessage, fetchImageByNickname, rateImage } from '../lib/api'
 import type { ImageItem } from '../lib/api'
+import { updateFeedItem } from '../lib/feedCache'
 import { scoreLabel } from '../lib/format'
 import { getRatedScore, saveRatedScore } from '../lib/storage'
 import { useTheme } from '../lib/theme'
@@ -48,6 +49,8 @@ function PhotoView({ nickname }: { nickname: string }) {
       const result = await rateImage(image.id, score)
       saveRatedScore(image.id, score)
       setMyScore(score)
+      // 홈으로 돌아갔을 때도 바뀐 점수가 보이게 한다.
+      updateFeedItem(image.id, result.avgScore, result.ratingCount)
       // 방금 준 점수가 반영된 평균과 평가 수로 바꿔 보여 준다.
       setImage({ ...image, avgScore: result.avgScore, ratingCount: result.ratingCount })
     } catch (e) {

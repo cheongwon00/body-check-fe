@@ -12,8 +12,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'tiers/*.svg'],
       manifest: {
-        name: '몸평',
-        short_name: '몸평',
+        name: '몸생몸사',
+        short_name: '몸생몸사',
         description: '얼굴 없는 몸 사진을 올리고 1~5점으로 평가받는 랭킹 서비스',
         lang: 'ko',
         start_url: '/',

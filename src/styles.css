@@ -354,103 +354,116 @@ textarea.input {
   background: var(--ph);
 }
 
-/* ===== 홈 ===== */
-.notice {
+/* ===== 홈 =====
+   사진이 주인공인 갤러리. 장식(무늬, 배너, 카드 테두리)을 빼고 사진만 크게 보여 준다. */
+.body.plain {
+  /* 홈에서는 배경 무늬를 가려 사진에 집중하게 한다 */
+  background-color: var(--bg);
+  padding: 8px 12px 20px;
+}
+
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notice-line {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 12px 10px 12px 16px;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 4px 0 12px;
+  background: var(--soft);
+  color: var(--soft-fg);
+  border-radius: 12px;
+  font-size: 13px;
 }
 
-.notice-badge {
-  padding: 4px 10px;
-  background: var(--accent);
-  color: var(--on-accent);
-  border-radius: 10px;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.icon-btn {
-  width: 44px;
-  height: 44px;
+.notice-line button {
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: transparent;
-  color: var(--muted);
+  opacity: 0.7;
 }
 
-.hero {
-  height: 88px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
-  background-color: var(--card);
-  background-image: var(--hero-bg);
-  background-size: cover;
-  background-position: center;
-}
-
-.hero-band {
-  height: var(--band-h);
-  background: var(--band);
-}
-
-.slogan {
-  align-self: flex-start;
-  margin: 10px 14px;
-  padding: 5px 12px;
-  background: var(--slogan-bg);
-  color: var(--slogan-fg);
-  border-radius: 10px;
-  font-family: var(--deco);
-  font-size: var(--slogan-size);
-  letter-spacing: var(--ls);
-  transform: var(--h-tf);
-}
-
-.section-head {
+.home-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  padding: 4px 4px 0;
+  padding: 6px 4px 2px;
 }
 
-.section-title {
-  font-size: 18px;
+.home-title {
+  margin: 0;
+  font-size: 20px;
   font-weight: 700;
 }
 
-.feed {
+.gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 8px;
 }
 
-.feed-item {
+.tile {
+  position: relative;
+  display: block;
+  /* 올릴 때 자르는 비율(3:4)과 같아서 사진이 잘리지 않고 그대로 보인다 */
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--ph);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.tile-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* 사진이 밝아도 글자가 읽히도록 아래쪽만 살짝 어둡게 한다 */
+  padding: 28px 12px 10px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0));
+  font-size: 12px;
+}
+
+.tile-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.tile-new {
+  font-weight: 700;
+}
+
+.home-end {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 8px;
-  padding: 8px 8px 12px;
-  text-align: left;
-  text-decoration: none;
-  color: var(--fg);
+  padding: 20px 0 4px;
+  font-size: 13px;
+  color: var(--muted);
 }
 
-.feed-photo {
-  height: 150px;
-  overflow: hidden;
-  border-radius: 14px;
-  background: var(--ph);
-}
-
-.feed-meta {
+.home-empty {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding: 0 6px;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 72px 0 24px;
+  text-align: center;
 }
 
 .pager {
@@ -979,4 +992,47 @@ textarea.input {
   width: 100%;
   max-width: 380px;
   margin: 12vh auto 0;
+}
+
+/* ===== 다크 모드 스위치 ===== */
+.mode-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 2px 0 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.mode-track {
+  position: relative;
+  width: 44px;
+  height: 26px;
+  background: var(--line);
+  border-radius: 13px;
+  transition: background 0.15s;
+}
+
+.mode-track::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s;
+}
+
+.mode-switch[aria-checked='true'] .mode-track {
+  background: var(--accent);
+}
+
+.mode-switch[aria-checked='true'] .mode-track::after {
+  transform: translateX(18px);
 }

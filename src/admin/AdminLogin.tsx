@@ -38,7 +38,7 @@ export default function AdminLogin() {
     <div className="admin">
       <main className="admin-body">
         <form className="card pad stack login-box" onSubmit={submit}>
-          <div className="step-title">몸평 운영자 로그인</div>
+          <div className="step-title">몸생몸사 운영자 로그인</div>
           <label className="field">
             아이디
             <input

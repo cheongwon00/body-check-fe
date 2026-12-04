@@ -1,4 +1,4 @@
-# 몸평 프런트엔드 (body-check-fe)
+# 몸생몸사 프런트엔드 (body-check-fe)
 
 React + TypeScript + Vite 로 만든 PWA. 백엔드는 `body-check-be`(Spring Boot) 프로젝트다.
 
@@ -32,7 +32,7 @@ npm run lint         # 코드 검사
 | `src/components/` | 여러 화면이 함께 쓰는 부품 (틀, 점수 버튼, 사진 자르기, 아이콘) |
 | `src/lib/api.ts` | 백엔드 API 호출. 모든 요청에 `X-Rater-Key` 를 붙인다 |
 | `src/lib/drawCard.ts` | 랭킹 카드(1080x1920) 그리기 |
-| `src/lib/theme.ts`, `src/styles.css` | 테마(상남자 / 공주님)의 문구와 색 |
+| `src/lib/theme.ts`, `src/styles.css` | 서비스 이름, 테마의 문구와 색 (다크 모드 켬 = 상남자, 끔 = 공주님) |
 | `public/tiers/` | 랭킹 카드의 점수 구간별 기본 이미지 |
 
 ## 화면과 주소

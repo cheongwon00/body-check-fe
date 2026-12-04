@@ -30,6 +30,7 @@ export default function ThemeProvider({ children }: { children: ReactNode }) {
   const value = useMemo<ThemeContextValue>(
     () => ({
       theme,
+      isDark: theme === 'macho',
       text: THEME_TEXT[theme],
       toggleTheme: () => setTheme((current) => (current === 'macho' ? 'princess' : 'macho')),
     }),

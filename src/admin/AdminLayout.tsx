@@ -20,7 +20,7 @@ export default function AdminLayout() {
   return (
     <div className="admin">
       <header className="admin-bar">
-        <div className="admin-title">몸평 운영자</div>
+        <div className="admin-title">몸생몸사 운영자</div>
         <NavLink to="/admin/images" className={navClass}>
           사진
         </NavLink>

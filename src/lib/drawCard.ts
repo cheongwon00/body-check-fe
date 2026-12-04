@@ -2,6 +2,7 @@
 // 서버는 값만 내려 주고, 그림은 여기(브라우저)에서 만든다.
 import type { RankingCard } from './api'
 import { formatScore, rankLabel } from './format'
+import { SERVICE_NAME } from './theme'
 
 export const CARD_WIDTH = 1080
 export const CARD_HEIGHT = 1920
@@ -67,7 +68,7 @@ export async function drawCard(canvas: HTMLCanvasElement, card: RankingCard, opt
   const imageUrl = options.usePhoto ? card.imageUrl : `/tiers/tier${card.tier}.svg`
   const [image] = await Promise.all([
     loadImage(imageUrl, options.usePhoto),
-    document.fonts.load(`72px ${head}`, '몸평 랭킹 카드 0123456789').catch(() => undefined),
+    document.fonts.load(`72px ${head}`, `${SERVICE_NAME} 랭킹 카드 0123456789`).catch(() => undefined),
     document.fonts.load(`700 64px ${body}`, card.nickname).catch(() => undefined),
   ])
 
@@ -116,7 +117,7 @@ export async function drawCard(canvas: HTMLCanvasElement, card: RankingCard, opt
   context.textAlign = 'left'
   context.fillStyle = accent
   context.font = `72px ${head}`
-  context.fillText('몸평 랭킹 카드', left, 180)
+  context.fillText(`${SERVICE_NAME} 랭킹 카드`, left, 180)
 
   context.font = `700 40px ${body}`
   const tierWidth = context.measureText(card.tierName).width + 56
@@ -180,7 +181,7 @@ export async function drawCard(canvas: HTMLCanvasElement, card: RankingCard, opt
   context.textAlign = 'right'
   context.fillStyle = fg
   context.font = `700 38px ${body}`
-  context.fillText(`몸평 · ${serviceUrl}`, right, 1810)
+  context.fillText(`${SERVICE_NAME} · ${serviceUrl}`, right, 1810)
 }
 
 /** 캔버스를 PNG 파일로 만든다. */
