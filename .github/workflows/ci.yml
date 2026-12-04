@@ -1,0 +1,45 @@
+# CI: 코드를 올릴 때마다 GitHub 의 컴퓨터가 코드 검사와 빌드를 돌린다.
+# 결과는 저장소의 Actions 탭과 커밋 옆의 ✓ / ✗ 표시로 볼 수 있다.
+name: CI
+
+# 언제 실행할지
+on:
+  push:
+    branches: [main] # main 에 올렸을 때
+  pull_request: # PR 을 만들거나 PR 에 커밋을 더했을 때
+
+# 이 작업이 저장소에 할 수 있는 일. 코드를 읽기만 하면 되므로 읽기 권한만 준다.
+permissions:
+  contents: read
+
+# 같은 브랜치에 연달아 올리면, 앞에 돌던 검사는 취소하고 최신 것만 돌린다.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: 검사와 빌드
+    runs-on: ubuntu-latest # GitHub 이 빌려주는 리눅스 컴퓨터
+    timeout-minutes: 10
+    steps:
+      - name: 코드 받기
+        uses: actions/checkout@v6
+
+      - name: Node 22 설치
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm # 내려받은 패키지를 저장해 두었다가 다음 실행 때 다시 쓴다
+
+      # npm install 이 아니라 npm ci: package-lock.json 에 적힌 버전 그대로 설치한다.
+      # 내 컴퓨터와 CI 가 정확히 같은 버전을 쓰게 하기 위해서다.
+      - name: 패키지 설치
+        run: npm ci
+
+      - name: 코드 검사
+        run: npm run lint
+
+      # 타입 검사(tsc) + 배포용 파일 만들기. 타입 오류가 있으면 여기서 실패한다.
+      - name: 빌드
+        run: npm run build
