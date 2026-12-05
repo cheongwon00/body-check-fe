@@ -30,6 +30,8 @@ export default defineConfig({
       workbox: {
         // 주소를 직접 열어도(예: /rank) 앱 화면이 뜨게 한다.
         navigateFallback: '/index.html',
+        // 단, /api 로 시작하는 주소는 화면이 아니라 서버로 가야 하므로 뺀다.
+        navigateFallbackDenylist: [/^\/api\//],
       },
     }),
   ],

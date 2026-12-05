@@ -65,7 +65,12 @@ export async function drawCard(canvas: HTMLCanvasElement, card: RankingCard, opt
   const isMacho = document.documentElement.dataset.theme !== 'princess'
 
   // 그림과 글꼴을 먼저 준비한다 (글꼴이 늦게 오면 기본 글꼴로 그려진다).
-  const imageUrl = options.usePhoto ? card.imageUrl : `/tiers/tier${card.tier}.svg`
+  // 본인 사진 주소 끝에 ?cors=1 을 붙인다.
+  // 같은 사진을 화면의 <img> 가 먼저 받아 두면, 브라우저가 그때 저장해 둔 응답(CORS 허용 표시가 없음)을
+  // 다시 써서 캔버스에 그릴 수 없게 되는 경우가 있다. 주소를 다르게 해서 새로 받게 한다.
+  const imageUrl = options.usePhoto
+    ? card.imageUrl + (card.imageUrl.includes('?') ? '&' : '?') + 'cors=1'
+    : `/tiers/tier${card.tier}.svg`
   const [image] = await Promise.all([
     loadImage(imageUrl, options.usePhoto),
     document.fonts.load(`72px ${head}`, `${SERVICE_NAME} 랭킹 카드 0123456789`).catch(() => undefined),

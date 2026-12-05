@@ -1,7 +1,13 @@
 // 백엔드 API 를 부르는 함수들. 화면은 fetch 를 직접 쓰지 않고 여기 있는 함수만 쓴다.
 import { getRaterKey } from './raterKey'
 
-const BASE_URL = ((import.meta.env.VITE_API_BASE_URL as string | undefined) || 'http://localhost:8080').replace(/\/$/, '')
+// 백엔드 주소.
+// - 개발(npm run dev): 내 컴퓨터의 Spring 서버
+// - 운영(npm run build): 빈 값. 화면과 API 가 같은 도메인이라 "/api/..." 로 바로 부른다.
+// VITE_API_BASE_URL 을 주면 그 값이 우선한다.
+const BASE_URL = (
+  (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? (import.meta.env.DEV ? 'http://localhost:8080' : '')
+).replace(/\/$/, '')
 
 // ---------- 응답 모양 (백엔드의 DTO 와 같다) ----------
 
